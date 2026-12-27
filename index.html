@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MİTHOS — Yunan Mitolojisi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080a10;
+      --card: rgba(18, 22, 36, 0.85);
+      --gold: #d4af37;
+      --gold-soft: #f3e5ab;
+      --text: #eceef4;
+      --muted: #9aa3b2;
+      --border: rgba(212, 175, 55, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #181e30 0%, var(--bg) 65%);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .container { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+    header { text-align: center; padding: 4rem 1rem 2rem; }
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      color: var(--gold);
+      letter-spacing: 0.18em;
+      text-shadow: 0 0 28px rgba(212, 175, 55, 0.4);
+    }
+    header p { color: var(--muted); margin-top: 0.75rem; font-size: 1rem; letter-spacing: 0.05em; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+      margin: 2rem 0;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      padding: 0.85rem 1.2rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(12, 15, 25, 0.9);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--gold); }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-btn {
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(18, 22, 36, 0.6);
+      color: var(--gold-soft);
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.85rem;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--gold); color: #080a10; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      padding-bottom: 4rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      backdrop-filter: blur(8px);
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.18);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .card h2 { font-family: 'Cinzel', serif; color: var(--gold-soft); font-size: 1.35rem; margin-bottom: 0.25rem; }
+    .unvan { color: var(--gold); font-size: 0.85rem; margin-bottom: 0.75rem; }
+    .desc { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 12, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 50;
+      backdrop-filter: blur(6px);
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: #121624;
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      max-width: 540px;
+      width: 100%;
+      padding: 2rem;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+    .close-btn:hover { color: var(--gold); }
+    .modal h2 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.8rem; margin-bottom: 0.3rem; }
+    .modal .unvan { font-size: 0.95rem; margin-bottom: 1rem; }
+    .modal p { line-height: 1.65; color: var(--text); margin-bottom: 1rem; }
+    .meta { padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--gold-soft); }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <div class="container">
+    <header>
+      <h1>MİTHOS</h1>
+      <p>Kaos'tan Olimpos'a İnteraktif Yunan Mitolojisi Ansiklopedisi</p>
+    </header>
+
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-box" placeholder="Tanrı, kahraman veya sembol ara..." />
+      <div class="filters" id="filterContainer">
+        <button class="filter-btn active" data-cat="Tümü">Tümü</button>
+      </div>
+    </div>
+
+    <main class="grid" id="cardGrid"></main>
+  </div>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <button class="close-btn" id="closeModal">&times;</button>
+      <span class="badge" id="modalCat"></span>
+      <h2 id="modalTitle"></h2>
+      <div class="unvan" id="modalUnvan"></div>
+      <p id="modalDesc"></p>
+      <div class="meta" id="modalSembol"></div>
+    </div>
+  </div>
+
+  <script>
+    // ===== YENİ KARAKTER EKLEMEK İÇİN SADECE BU LİSTEYE YENİ SATIR EKLE =====
+    const karakterler = [
+      { isim: "Zeus", kategori: "Olimposlu", unvan: "Tanrıların Kralı", aciklama: "Gökyüzü, şimşek ve adaletin tanrısıdır. Kronos'u devirerek Olimpos'un hükümdarı olmuştur.", sembol: "Şimşek, Kartal, Meşe" },
+      { isim: "Hera", kategori: "Olimposlu", unvan: "Tanrıların Kraliçesi", aciklama: "Evlilik, aile ve kadınların koruyucusudur. Zeus'un eşi ve Olimpos'un en güçlü tanrıçalarından biridir.", sembol: "Tavus Kuşu, Taç, Nar" },
+      { isim: "Poseidon", kategori: "Olimposlu", unvan: "Denizlerin Tanrısı", aciklama: "Okyanuslar, depremler ve atların efendisidir. Üç dişli yabasını yere vurarak fırtınalar yaratabilir.", sembol: "Üç Dişli Yaba, At, Yunus" },
+      { isim: "Hades", kategori: "Yeraltı", unvan: "Yeraltı Dünyasının Kralı", aciklama: "Ölüler diyarının hükümdarıdır. Kötü değil, soğuk ve adil bir yargıç olarak tasvir edilir.", sembol: "Görünmezlik Miğferi, Kerberos" },
+      { isim: "Athena", kategori: "Olimposlu", unvan: "Bilgelik ve Savaş Tanrıçası", aciklama: "Zeus'un başından zırhıyla doğmuştur. Stratejik savaşın, zanaatın ve aklın koruyucusudur.", sembol: "Baykuş, Zeytin Dalı, Mızrak" },
+      { isim: "Apollon", kategori: "Olimposlu", unvan: "Güneş, Müzik ve Kehanet Tanrısı", aciklama: "Işık, sanat, tıp ve şiirin tanrısıdır. Delfi Kahini onun adına konuşur.", sembol: "Lir, Defne Çelengi, Yay" },
+      { isim: "Artemis", kategori: "Olimposlu", unvan: "Av ve Ay Tanrıçası", aciklama: "Apollon'un ikiz kız kardeşidir. Vahşi doğanın, avcıların ve genç kızların koruyucusudur.", sembol: "Hilal, Geyik, Yay ve Ok" },
+      { isim: "Ares", kategori: "Olimposlu", unvan: "Savaşın Yıkıcı Tanrısı", aciklama: "Savaşın kanlı ve kaotik yönünü temsil eder. Cesur olduğu kadar öfkeli ve saldırgandır.", sembol: "Miğfer, Kalkan, Akbaba" },
+      { isim: "Afrodit", kategori: "Olimposlu", unvan: "Aşk ve Güzellik Tanrıçası", aciklama: "Deniz köpüklerinden doğmuştur. Tanrılar ve insanlar üzerinde karşı konulamaz bir etkiye sahiptir.", sembol: "Güvercin, Deniz Kabuğu, Gül" },
+      { isim: "Hermes", kategori: "Olimposlu", unvan: "Tanrıların Habercisi", aciklama: "Yolcuların, tü
