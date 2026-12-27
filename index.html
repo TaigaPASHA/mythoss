@@ -699,30 +699,58 @@
            4. İNTERAKTİF AİLE AĞACI (SOY BAĞLARI)
            ========================================================= */
         const familyNodes = [
-            // Gen 1
-            { id: 'khaos', name: 'Khaos', gen: 1, role: 'İlkel Boşluk', desc: 'Tüm varoluşun, evrenin ve ilk tanrıların doğduğu sonsuz boşluk.', parents: [], spouses: [], children: ['gaia', 'tartaros'] },
-            // Gen 2
-            { id: 'gaia', name: 'Gaia', gen: 2, role: 'Toprak Ana', desc: 'Khaos’tan doğan yeryüzü tanrıçası. Uranüs ile birlikte Titanların annesidir.', parents: ['khaos'], spouses: ['uranus'], children: ['kronos', 'rhea', 'okeanos'] },
-            { id: 'uranus', name: 'Uranüs', gen: 2, role: 'Gökyüzü', desc: 'Gaia’nın yarattığı yıldızlı gökyüzü; Titanların ve Kyklopların babası.', parents: ['gaia'], spouses: ['gaia'], children: ['kronos', 'rhea', 'okeanos'] },
-            { id: 'tartaros', name: 'Tartaros', gen: 2, role: 'Derin Boşluk', desc: 'Yeraltının en karanlık uçurumu. Yenilen Titanların hapsedildiği yer.', parents: ['khaos'], spouses: [], children: [] },
-            // Gen 3
-            { id: 'kronos', name: 'Kronos', gen: 3, role: 'Titan Kralı', desc: 'Uranüs’ü devirerek Titanlar Çağını başlatan en genç Titan.', parents: ['gaia', 'uranus'], spouses: ['rhea'], children: ['zeus', 'hera', 'poseidon', 'hades', 'demeter'] },
-            { id: 'rhea', name: 'Rhea', gen: 3, role: 'Titan Kraliçesi', desc: 'Zeus’u babasından gizleyerek Olimposluların yükselişini sağlayan anne.', parents: ['gaia', 'uranus'], spouses: ['kronos'], children: ['zeus', 'hera', 'poseidon', 'hades', 'demeter'] },
-            { id: 'okeanos', name: 'Okeanos', gen: 3, role: 'Dünya Nehri', desc: 'Dünyayı çepeçevre saran büyük nehrin ve suların koruyucu Titanı.', parents: ['gaia', 'uranus'], spouses: [], children: [] },
-            // Gen 4
-            { id: 'zeus', name: 'Zeus', gen: 4, role: 'Tanrıların Kralı', desc: 'Gökyüzünün ve şimşeğin efendisi, Olimpos meclisinin yüce hükümdarı.', parents: ['kronos', 'rhea'], spouses: ['hera'], children: ['athena', 'apollon', 'artemis', 'ares', 'hermes', 'herakles', 'perseus'] },
-            { id: 'hera', name: 'Hera', gen: 4, role: 'Tanrıların Kraliçesi', desc: 'Evliliğin ve ailenin koruyucusu, Zeus’un eşi ve kız kardeşi.', parents: ['kronos', 'rhea'], spouses: ['zeus'], children: ['ares'] },
-            { id: 'poseidon', name: 'Poseidon', gen: 4, role: 'Denizler Tanrısı', desc: 'Okyanusların, fırtınaların ve depremlerin üç dişli yabalı efendisi.', parents: ['kronos', 'rhea'], spouses: [], children: [] },
-            { id: 'hades', name: 'Hades', gen: 4, role: 'Yeraltı Kralı', desc: 'Ölüler diyarının ve yeraltındaki tüm zenginliklerin sessiz hükümdarı.', parents: ['kronos', 'rhea'], spouses: [], children: [] },
-            { id: 'demeter', name: 'Demeter', gen: 4, role: 'Bereket Tanrıçası', desc: 'Tarımın, hasadın ve mevsim döngülerinin anne tanrıçası.', parents: ['kronos', 'rhea'], spouses: [], children: [] },
-            // Gen 5
+      const familyNodes = [
+            // Gen 1: İlkel Boşluk
+            { id: 'khaos', name: 'Khaos', gen: 1, role: 'İlkel Boşluk', desc: 'Tüm varoluşun, evrenin ve ilk tanrıların doğduğu sonsuz boşluk.', parents: [], spouses: [], children: ['gaia', 'tartaros', 'nyks', 'erebos', 'eros'] },
+
+            // Gen 2: İlkel Güçler
+            { id: 'gaia', name: 'Gaia', gen: 2, role: 'Toprak Ana', desc: 'Khaos’tan doğan yeryüzü tanrıçası. Uranüs ile Titanların, Pontos ile deniz varlıklarının annesidir.', parents: ['khaos'], spouses: ['uranus', 'pontos'], children: ['kronos', 'rhea', 'okeanos', 'iapetos', 'hyperion', 'theia', 'mnemosyne', 'tethys'] },
+            { id: 'uranus', name: 'Uranüs', gen: 2, role: 'Gökyüzü', desc: 'Gaia’nın yarattığı yıldızlı gökyüzü; Titanların, Kyklopların ve köpüklerinden doğan Afrodit’in babası.', parents: ['gaia'], spouses: ['gaia'], children: ['kronos', 'rhea', 'okeanos', 'iapetos', 'hyperion', 'theia', 'mnemosyne', 'tethys', 'afrodit'] },
+            { id: 'tartaros', name: 'Tartaros', gen: 2, role: 'Derin Boşluk', desc: 'Yeraltının en karanlık uçurumu. Yenilen Titanların hapsedildiği yer.', parents: ['khaos'], spouses: ['gaia'], children: [] },
+            { id: 'nyks', name: 'Nyks', gen: 2, role: 'Gece Tanrıçası', desc: 'Zeus’un bile çekindiği, karanlığın ve gecenin güçlü ilkel tanrıçası.', parents: ['khaos'], spouses: ['erebos'], children: [] },
+            { id: 'erebos', name: 'Erebos', gen: 2, role: 'Karanlık', desc: 'Yeraltı dünyasının ve gölgelerin ilkel karanlık tanrısı.', parents: ['khaos'], spouses: ['nyks'], children: [] },
+            { id: 'eros', name: 'Eros', gen: 2, role: 'İlkel Çekim', desc: 'Varlıkların birleşmesini ve yaşamın devamını sağlayan ilkel çekim gücü.', parents: ['khaos'], spouses: [], children: [] },
+            { id: 'pontos', name: 'Pontos', gen: 2, role: 'İlkel Deniz', desc: 'Gaia’nın yarattığı, ilk deniz canlılarının ve suların babası.', parents: ['gaia'], spouses: ['gaia'], children: [] },
+
+            // Gen 3: Titanlar
+            { id: 'kronos', name: 'Kronos', gen: 3, role: 'Titan Kralı', desc: 'Uranüs’ü devirerek Titanlar Çağını başlatan en genç Titan.', parents: ['gaia', 'uranus'], spouses: ['rhea'], children: ['zeus', 'hera', 'poseidon', 'hades', 'demeter', 'hestia'] },
+            { id: 'rhea', name: 'Rhea', gen: 3, role: 'Titan Kraliçesi', desc: 'Zeus’u babasından gizleyerek Olimposluların yükselişini sağlayan anne.', parents: ['gaia', 'uranus'], spouses: ['kronos'], children: ['zeus', 'hera', 'poseidon', 'hades', 'demeter', 'hestia'] },
+            { id: 'okeanos', name: 'Okeanos', gen: 3, role: 'Dünya Nehri', desc: 'Dünyayı çepeçevre saran büyük nehrin ve suların koruyucu Titanı.', parents: ['gaia', 'uranus'], spouses: ['tethys'], children: [] },
+            { id: 'tethys', name: 'Tethys', gen: 3, role: 'Tatlı Sular', desc: 'Okeanos’un eşi; tüm nehir tanrılarının ve su perilerinin annesi.', parents: ['gaia', 'uranus'], spouses: ['okeanos'], children: [] },
+            { id: 'hyperion', name: 'Hyperion', gen: 3, role: 'Işık Titanı', desc: 'Güneş, Ay ve Şafak tanrılarının babası olan göksel ışık Titanı.', parents: ['gaia', 'uranus'], spouses: ['theia'], children: ['helios', 'selene', 'eos'] },
+            { id: 'theia', name: 'Theia', gen: 3, role: 'Görüş & Parlaklık', desc: 'Altın, gümüş ve mücevherlere parlaklık veren ışık tanrıçası.', parents: ['gaia', 'uranus'], spouses: ['hyperion'], children: ['helios', 'selene', 'eos'] },
+            { id: 'iapetos', name: 'İapetos', gen: 3, role: 'Ölümlülük Titanı', desc: 'Prometheus, Epimetheus ve Atlas’ın babası olan Titan.', parents: ['gaia', 'uranus'], spouses: [], children: ['prometheus', 'epimetheus', 'atlas'] },
+            { id: 'mnemosyne', name: 'Mnemosyne', gen: 3, role: 'Hafıza Titanı', desc: 'Hafıza ve zamanın tanrıçası; Zeus ile İlham Perilerinin (Müzler) annesidir.', parents: ['gaia', 'uranus'], spouses: ['zeus'], children: [] },
+
+            // Gen 4: Olimpos Kardeşler & Ünlü Titan Çocukları
+            { id: 'zeus', name: 'Zeus', gen: 4, role: 'Tanrıların Kralı', desc: 'Gökyüzünün ve şimşeğin efendisi, Olimpos meclisinin yüce hükümdarı.', parents: ['kronos', 'rhea'], spouses: ['hera', 'mnemosyne'], children: ['athena', 'apollon', 'artemis', 'ares', 'hefestos', 'hermes', 'dionysos', 'persephone', 'herakles', 'perseus', 'minos'] },
+            { id: 'hera', name: 'Hera', gen: 4, role: 'Tanrıların Kraliçesi', desc: 'Evliliğin ve ailenin koruyucusu, Zeus’un eşi ve kız kardeşi.', parents: ['kronos', 'rhea'], spouses: ['zeus'], children: ['ares', 'hefestos'] },
+            { id: 'poseidon', name: 'Poseidon', gen: 4, role: 'Denizler Tanrısı', desc: 'Okyanusların, fırtınaların ve depremlerin üç dişli yabalı efendisi.', parents: ['kronos', 'rhea'], spouses: [], children: ['triton', 'theseus'] },
+            { id: 'hades', name: 'Hades', gen: 4, role: 'Yeraltı Kralı', desc: 'Ölüler diyarının ve yeraltındaki tüm zenginliklerin sessiz hükümdarı.', parents: ['kronos', 'rhea'], spouses: ['persephone'], children: [] },
+            { id: 'demeter', name: 'Demeter', gen: 4, role: 'Bereket Tanrıçası', desc: 'Tarımın, hasadın ve mevsim döngülerinin anne tanrıçası.', parents: ['kronos', 'rhea'], spouses: [], children: ['persephone'] },
+            { id: 'hestia', name: 'Hestia', gen: 4, role: 'Ocak & Aile', desc: 'Kutsal ev ateşinin, ailenin ve şehirlerin huzur tanrıçası.', parents: ['kronos', 'rhea'], spouses: [], children: [] },
+            { id: 'prometheus', name: 'Prometheus', gen: 4, role: 'Öngörülü Titan', desc: 'İnsanlara ateşi armağan eden ve bu yüzden ağır cezalara katlanan Titan.', parents: ['iapetos'], spouses: [], children: [] },
+            { id: 'epimetheus', name: 'Epimetheus', gen: 4, role: 'Sonradan Düşünen', desc: 'Prometheus’un kardeşi; Pandora ile evlenerek kötülüklerin dünyaya yayılmasına sebep olmuştur.', parents: ['iapetos'], spouses: [], children: [] },
+            { id: 'atlas', name: 'Atlas', gen: 4, role: 'Gök Kubbe Taşıyıcısı', desc: 'Titanomakhia sonrası gök kubbeyi sonsuza dek sırtlamakla cezalandırılan Titan.', parents: ['iapetos'], spouses: [], children: [] },
+            { id: 'helios', name: 'Helios', gen: 4, role: 'Güneş Tanrısı', desc: 'Her gün ateşten arabasıyla gökyüzünü baştan sona kat eden güneş tanrısı.', parents: ['hyperion', 'theia'], spouses: [], children: [] },
+            { id: 'selene', name: 'Selene', gen: 4, role: 'Ay Tanrıçası', desc: 'Gece gökyüzünde gümüş arabasıyla süzülen ay tanrıçası.', parents: ['hyperion', 'theia'], spouses: [], children: [] },
+            { id: 'eos', name: 'Eos', gen: 4, role: 'Şafak Tanrıçası', desc: 'Gül parmaklı şafak tanrıçası; her sabah kardeşleri Güneş ve Ay için göğü açar.', parents: ['hyperion', 'theia'], spouses: [], children: [] },
+
+            // Gen 5: Yeni Olimposlular, Yeraltı & Kahramanlar
+            { id: 'afrodit', name: 'Afrodit', gen: 5, role: 'Aşk & Güzellik', desc: 'Deniz köpüklerinden doğan aşk, güzellik ve arzu tanrıçası.', parents: ['uranus'], spouses: ['hefestos', 'ares'], children: [] },
             { id: 'athena', name: 'Athena', gen: 5, role: 'Bilgelik', desc: 'Zeus’un başından doğan strateji, bilgelik ve zanaat tanrıçası.', parents: ['zeus'], spouses: [], children: [] },
             { id: 'apollon', name: 'Apollon', gen: 5, role: 'Güneş & Sanat', desc: 'Müziğin, kehanetin ve şifanın altın lirli tanrısı.', parents: ['zeus'], spouses: [], children: [] },
             { id: 'artemis', name: 'Artemis', gen: 5, role: 'Av & Ay', desc: 'Apollon’un ikiz kardeşi, vahşi doğanın ve ay ışığının koruyucusu.', parents: ['zeus'], spouses: [], children: [] },
-            { id: 'ares', name: 'Ares', gen: 5, role: 'Savaş', desc: 'Zeus ve Hera’nın oğlu; savaşın tutkulu ve yıkıcı gücünün simgesi.', parents: ['zeus', 'hera'], spouses: [], children: [] },
+            { id: 'ares', name: 'Ares', gen: 5, role: 'Savaş', desc: 'Zeus ve Hera’nın oğlu; savaşın tutkulu ve yıkıcı gücünün simgesi.', parents: ['zeus', 'hera'], spouses: ['afrodit'], children: [] },
+            { id: 'hefestos', name: 'Hefestos', gen: 5, role: 'Ateş & Demircilik', desc: 'Tanrılara silahlar ve zırhlar döven usta demirci tanrı.', parents: ['zeus', 'hera'], spouses: ['afrodit'], children: [] },
             { id: 'hermes', name: 'Hermes', gen: 5, role: 'Haberci', desc: 'Kanatlı sandaletleriyle tanrılar arasında haber taşıyan hız tanrısı.', parents: ['zeus'], spouses: [], children: [] },
+            { id: 'dionysos', name: 'Dionysos', gen: 5, role: 'Şarap & Tiyatro', desc: 'Bağbozumunun, şarabın ve antik tiyatronun coşkulu tanrısı.', parents: ['zeus'], spouses: [], children: [] },
+            { id: 'persephone', name: 'Persephone', gen: 5, role: 'Yeraltı Kraliçesi', desc: 'Demeter’in kızı ve Hades’in eşi; mevsim döngülerinin merkezindeki tanrıça.', parents: ['zeus', 'demeter'], spouses: ['hades'], children: [] },
+            { id: 'triton', name: 'Triton', gen: 5, role: 'Deniz Habercisi', desc: 'Poseidon’un oğlu; deniz kabuğu üfleyerek dalgaları yatıştıran veya kabartan deniz tanrısı.', parents: ['poseidon'], spouses: [], children: [] },
             { id: 'herakles', name: 'Herakles', gen: 5, role: 'Yarı Tanrı Kahraman', desc: 'On İki Görevi tamamlayan efsanevi güç ve cesaret sembolü.', parents: ['zeus'], spouses: [], children: [] },
-            { id: 'perseus', name: 'Perseus', gen: 5, role: 'Yarı Tanrı Kahraman', desc: 'Medusa’yı alt ederek ünlenen cesur Yunan kahramanı.', parents: ['zeus'], spouses: [], children: [] }
+            { id: 'perseus', name: 'Perseus', gen: 5, role: 'Yarı Tanrı Kahraman', desc: 'Medusa’yı alt ederek ünlenen cesur Yunan kahramanı.', parents: ['zeus'], spouses: [], children: [] },
+            { id: 'theseus', name: 'Theseus', gen: 5, role: 'Kahraman', desc: 'Girit Labirenti’nde Minotauros’u alt eden Atina’nın efsanevi kahramanı.', parents: ['poseidon'], spouses: [], children: [] },
+            { id: 'minos', name: 'Minos', gen: 5, role: 'Girit Kralı', desc: 'Zeus’un oğlu; Girit’in güçlü kralı ve öldükten sonra yeraltı yargıçlarından biri.', parents: ['zeus'], spouses: [], children: [] }
         ];
 
         function initFamilyTree() {
@@ -765,7 +793,7 @@
             // İsimleri çözümle
             const getNames = (ids) => ids.length
                 ? ids.map(i => familyNodes.find(n => n.id === i)?.name).filter(Boolean).join(', ')
-                : 'Belirtilmemiş / Yok';
+                : 'Yok';
 
             const panel = document.getElementById('tree-info-panel');
             panel.innerHTML = `
