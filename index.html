@@ -186,4 +186,97 @@
       { isim: "Artemis", kategori: "Olimposlu", unvan: "Av ve Ay Tanrıçası", aciklama: "Apollon'un ikiz kız kardeşidir. Vahşi doğanın, avcıların ve genç kızların koruyucusudur.", sembol: "Hilal, Geyik, Yay ve Ok" },
       { isim: "Ares", kategori: "Olimposlu", unvan: "Savaşın Yıkıcı Tanrısı", aciklama: "Savaşın kanlı ve kaotik yönünü temsil eder. Cesur olduğu kadar öfkeli ve saldırgandır.", sembol: "Miğfer, Kalkan, Akbaba" },
       { isim: "Afrodit", kategori: "Olimposlu", unvan: "Aşk ve Güzellik Tanrıçası", aciklama: "Deniz köpüklerinden doğmuştur. Tanrılar ve insanlar üzerinde karşı konulamaz bir etkiye sahiptir.", sembol: "Güvercin, Deniz Kabuğu, Gül" },
-      { isim: "Hermes", kategori: "Olimposlu", unvan: "Tanrıların Habercisi", aciklama: "Yolcuların, tü
+      { isim: "Hermes", kategori: "Olimposlu", unvan: "Tanrıların Habercisi", aciklama: "Yolcuların, tüccarların ve hırsızların koruyucusudur. Kanatlı sandaletleriyle hızla hareket eder.", sembol: "Caduceus, Kanatlı Sandalet" },
+      { isim: "Kronos", kategori: "Titan", unvan: "Zamanın ve Titanların Lideri", aciklama: "Uranüs'ü tahtından indirmiş ancak kendi çocuklarının da aynı şeyi yapmasından korktuğu için onları yutmuştur.", sembol: "Orak, Kum Saati" },
+      { isim: "Medusa", kategori: "Canavar", unvan: "Gorgonların En Ünlüsü", aciklama: "Saçları zehirli yılanlardan oluşan, gözlerine bakanı anında taşa çeviren lanetli varlıktır.", sembol: "Yılanlar, Taşlaşma" }
+    ];
+    // =========================================================================
+
+    let currentCat = "Tümü";
+    const grid = document.getElementById("cardGrid");
+    const filterContainer = document.getElementById("filterContainer");
+
+    const cats = [...new Set(karakterler.map(k => k.kategori))];
+    cats.forEach(cat => {
+      const btn = document.createElement("button");
+      btn.className = "filter-btn";
+      btn.textContent = cat;
+      btn.onclick = () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = cat;
+        renderCards();
+      };
+      filterContainer.appendChild(btn);
+    });
+
+    filterContainer.querySelector('[data-cat="Tümü"]').onclick = (e) => {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      currentCat = "Tümü";
+      renderCards();
+    };
+
+    function renderCards() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      grid.innerHTML = "";
+      karakterler
+        .filter(k => (currentCat === "Tümü" || k.kategori === currentCat) &&
+          (`${k.isim} ${k.unvan} ${k.aciklama} ${k.sembol}`).toLowerCase().includes(q))
+        .forEach(k => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <span class="badge">${k.kategori}</span>
+            <h2>${k.isim}</h2>
+            <div class="unvan">${k.unvan}</div>
+            <div class="desc">${k.aciklama}</div>
+          `;
+          card.onclick = () => {
+            document.getElementById("modalCat").textContent = k.kategori;
+            document.getElementById("modalTitle").textContent = k.isim;
+            document.getElementById("modalUnvan").textContent = k.unvan;
+            document.getElementById("modalDesc").textContent = k.aciklama;
+            document.getElementById("modalSembol").textContent = `Semboller: ${k.sembol}`;
+            document.getElementById("modalBg").classList.add("open");
+          };
+          grid.appendChild(card);
+        });
+    }
+
+    document.getElementById("closeModal").onclick = () => document.getElementById("modalBg").classList.remove("open");
+    document.getElementById("modalBg").onclick = (e) => { if (e.target.id === "modalBg") document.getElementById("modalBg").classList.remove("open"); };
+    document.getElementById("searchInput").addEventListener("input", renderCards);
+    renderCards();
+
+    // Altın tozu parçacık animasyonu
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let w, h, dots = [];
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      dots = Array.from({ length: 45 }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        r: Math.random() * 2 + 0.6,
+        vx: (Math.random() - 0.5) * 0.25, vy: -Math.random() * 0.35 - 0.1
+      }));
+    }
+    function animate() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(212, 175, 55, 0.45)";
+      dots.forEach(d => {
+        d.x += d.vx; d.y += d.vy;
+        if (d.y < 0) d.y = h;
+        if (d.x < 0) d.x = w;
+        if (d.x > w) d.x = 0;
+        ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+      });
+      requestAnimationFrame(animate);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+    animate();
+  </script>
+</body>
+</html>
