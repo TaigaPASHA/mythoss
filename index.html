@@ -1,282 +1,826 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MİTHOS — Yunan Mitolojisi</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #080a10;
-      --card: rgba(18, 22, 36, 0.85);
-      --gold: #d4af37;
-      --gold-soft: #f3e5ab;
-      --text: #eceef4;
-      --muted: #9aa3b2;
-      --border: rgba(212, 175, 55, 0.25);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: radial-gradient(circle at top, #181e30 0%, var(--bg) 65%);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-    #particles {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-    }
-    .container { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
-    header { text-align: center; padding: 4rem 1rem 2rem; }
-    h1 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(2.2rem, 5vw, 3.8rem);
-      color: var(--gold);
-      letter-spacing: 0.18em;
-      text-shadow: 0 0 28px rgba(212, 175, 55, 0.4);
-    }
-    header p { color: var(--muted); margin-top: 0.75rem; font-size: 1rem; letter-spacing: 0.05em; }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      justify-content: space-between;
-      align-items: center;
-      margin: 2rem 0;
-    }
-    .search-box {
-      flex: 1;
-      min-width: 240px;
-      padding: 0.85rem 1.2rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(12, 15, 25, 0.9);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
-    }
-    .search-box:focus { border-color: var(--gold); }
-    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .filter-btn {
-      padding: 0.55rem 1rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(18, 22, 36, 0.6);
-      color: var(--gold-soft);
-      cursor: pointer;
-      transition: 0.2s;
-      font-size: 0.85rem;
-    }
-    .filter-btn.active, .filter-btn:hover { background: var(--gold); color: #080a10; font-weight: 600; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.5rem;
-      padding-bottom: 4rem;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.5rem;
-      cursor: pointer;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-      backdrop-filter: blur(8px);
-    }
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: var(--gold);
-      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.18);
-    }
-    .badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      background: rgba(212, 175, 55, 0.15);
-      color: var(--gold);
-      margin-bottom: 0.75rem;
-    }
-    .card h2 { font-family: 'Cinzel', serif; color: var(--gold-soft); font-size: 1.35rem; margin-bottom: 0.25rem; }
-    .unvan { color: var(--gold); font-size: 0.85rem; margin-bottom: 0.75rem; }
-    .desc { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 6, 12, 0.85);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      z-index: 50;
-      backdrop-filter: blur(6px);
-    }
-    .modal-bg.open { display: flex; }
-    .modal {
-      background: #121624;
-      border: 1px solid var(--gold);
-      border-radius: 18px;
-      max-width: 540px;
-      width: 100%;
-      padding: 2rem;
-      position: relative;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-    }
-    .close-btn {
-      position: absolute;
-      top: 1rem;
-      right: 1.2rem;
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 1.6rem;
-      cursor: pointer;
-    }
-    .close-btn:hover { color: var(--gold); }
-    .modal h2 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.8rem; margin-bottom: 0.3rem; }
-    .modal .unvan { font-size: 0.95rem; margin-bottom: 1rem; }
-    .modal p { line-height: 1.65; color: var(--text); margin-bottom: 1rem; }
-    .meta { padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--gold-soft); }
-  </style>
-</head>
-<body>
-  <canvas id="particles"></canvas>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MİTHOS: Yunan Mitolojisi — İnteraktif Dijital Arşiv</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel (Antik Serif) & Inter (Modern Gövde) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cinzel', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#090a0f',
+                        marble: '#11131a',
+                        gold: {
+                            light: '#f3e5ab',
+                            DEFAULT: '#d4af37',
+                            dark: '#997a15',
+                            glow: 'rgba(212, 175, 55, 0.25)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 
-  <div class="container">
-    <header>
-      <h1>MİTHOS</h1>
-      <p>Kaos'tan Olimpos'a İnteraktif Yunan Mitolojisi Ansiklopedisi</p>
+    <style>
+        /* Özel Atmosferik Stiller */
+        body {
+            background-color: #090a0f;
+            color: #e5e7eb;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 0%, #1a1c29 0%, #090a0f 55%);
+        }
+
+        /* Arka plan yıldız/altın tozu canvas'ı */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Kartlar */
+        .glass-panel {
+            background: rgba(17, 19, 26, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.18);
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(212, 175, 55, 0.55);
+            box-shadow: 0 12px 35px -10px rgba(212, 175, 55, 0.18);
+        }
+
+        /* Altın Metin Gradyanı */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa8220 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Scroll Reveal Animasyonu */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Zaman Çizelgesi Açılır/Kapanır İçerik */
+        .timeline-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, opacity 0.4s ease;
+            opacity: 0;
+        }
+        .timeline-item.open .timeline-content {
+            max-height: 500px;
+            opacity: 1;
+        }
+        .timeline-item.open .timeline-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Aile Ağacı Düğüm Vurguları */
+        .tree-node {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .tree-node.selected {
+            border-color: #f3e5ab !important;
+            background: rgba(212, 175, 55, 0.22) !important;
+            box-shadow: 0 0 22px rgba(212, 175, 55, 0.5);
+            transform: scale(1.06);
+        }
+        .tree-node.parent-highlight {
+            border-color: #60a5fa !important;
+            background: rgba(59, 130, 246, 0.18) !important;
+            box-shadow: 0 0 15px rgba(96, 165, 250, 0.35);
+        }
+        .tree-node.spouse-highlight {
+            border-color: #f472b6 !important;
+            background: rgba(244, 114, 182, 0.18) !important;
+            box-shadow: 0 0 15px rgba(244, 114, 182, 0.35);
+        }
+        .tree-node.child-highlight {
+            border-color: #34d399 !important;
+            background: rgba(52, 211, 153, 0.18) !important;
+            box-shadow: 0 0 15px rgba(52, 211, 153, 0.35);
+        }
+        .tree-node.dimmed {
+            opacity: 0.35;
+        }
+
+        /* Modal Animasyonu */
+        #character-modal.show {
+            display: flex;
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(24px) scale(0.97); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        #character-modal.show .modal-box {
+            animation: slideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Özel Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090a0f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.35);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(212, 175, 55, 0.65);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold/30 selection:text-gold-light">
+
+    <!-- Arka Plan Altın Tozu / Yıldız Parçacıkları Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Üst Gezinme Çubuğu (Navbar) -->
+    <header class="fixed top-0 w-full z-40 glass-panel border-t-0 border-x-0 border-b border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-2.5 group">
+                <span class="text-2xl text-gold group-hover:scale-110 transition-transform">Ω</span>
+                <span class="font-serif font-bold tracking-[0.2em] text-lg text-gold-light">MİTHOS</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                <a href="#zaman-cizelgesi" class="hover:text-gold-light transition-colors">Yedi Çağ</a>
+                <a href="#ansiklopedi" class="hover:text-gold-light transition-colors">Ansiklopedi</a>
+                <a href="#aile-agaci" class="hover:text-gold-light transition-colors">Aile Ağacı</a>
+            </nav>
+            <a href="#ansiklopedi" class="text-xs sm:text-sm font-serif tracking-wider px-4 py-2 rounded-full border border-gold/50 text-gold-light hover:bg-gold hover:text-obsidian transition-all">
+                Keşfet
+            </a>
+        </div>
     </header>
 
-    <div class="controls">
-      <input type="text" id="searchInput" class="search-box" placeholder="Tanrı, kahraman veya sembol ara..." />
-      <div class="filters" id="filterContainer">
-        <button class="filter-btn active" data-cat="Tümü">Tümü</button>
-      </div>
+    <main class="relative z-10">
+
+        <!-- 1. HERO (GİRİŞ) BÖLÜMÜ -->
+        <section id="hero" class="min-h-screen flex flex-col items-center justify-center text-center px-4 pt-20 pb-12 relative">
+            <div class="max-w-4xl mx-auto space-y-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/30 bg-gold/5 text-gold-light text-xs tracking-[0.25em] uppercase font-serif mb-2">
+                    <span>✦</span> Antik Hellas Arşivi <span>✦</span>
+                </div>
+                
+                <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-wider leading-tight text-gold-gradient drop-shadow-lg">
+                    MİTHOS: Yunan Mitolojisi
+                </h1>
+                
+                <p class="text-gray-300 text-base sm:text-xl font-light max-w-2xl mx-auto leading-relaxed">
+                    Kaos'tan Olimpos'a, ölümsüzlerin ve kahramanların dijital arşivi.
+                </p>
+
+                <!-- Hızlı Geçiş Butonları -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-6">
+                    <a href="#zaman-cizelgesi" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-obsidian font-serif font-bold tracking-wider shadow-[0_0_25px_rgba(212,175,55,0.35)] hover:shadow-[0_0_35px_rgba(212,175,55,0.55)] hover:-translate-y-0.5 transition-all">
+                        Keşfetmeye Başla
+                    </a>
+                    <a href="#aile-agaci" class="w-full sm:w-auto px-8 py-3.5 rounded-full glass-panel border-gold/40 text-gold-light font-serif font-semibold tracking-wider hover:bg-gold/15 hover:-translate-y-0.5 transition-all">
+                        Aile Ağacını Gör
+                    </a>
+                </div>
+            </div>
+
+            <!-- Aşağı Kaydır İkonu -->
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-gold/60">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- 2. OLUŞ SIRASINA GÖRE İNTERAKTİF ZAMAN ÇİZELGESİ (YEDİ ÇAĞ) -->
+        <section id="zaman-cizelgesi" class="py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <span class="text-gold text-xs font-serif tracking-[0.3em] uppercase">Kronolojik Akış</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-gold-gradient mt-2 mb-4">Yedi Çağ</h2>
+                <p class="text-gray-400 max-w-xl mx-auto text-sm sm:text-base">
+                    Evrenin hiçlikten doğuşundan Truva surlarına kadar uzanan mitolojik devirleri tıklayarak genişletin.
+                </p>
+            </div>
+
+            <div class="relative">
+                <!-- Dikey Altın Çizgi -->
+                <div class="absolute left-5 sm:left-1/2 sm:-translate-x-px top-0 bottom-0 w-0.5 bg-gradient-to-b from-transparent via-gold/50 to-transparent"></div>
+
+                <div id="timeline-container" class="space-y-8">
+                    <!-- JS ile dinamik olarak doldurulacak -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. FİLTRELENEBİLİR VE ARANABİLİR KARAKTER ANSİKLOPEDİSİ -->
+        <section id="ansiklopedi" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-12 reveal">
+                <span class="text-gold text-xs font-serif tracking-[0.3em] uppercase">Ölümsüzler & Kahramanlar</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-gold-gradient mt-2 mb-4">Karakter Ansiklopedisi</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-sm sm:text-base">
+                    Olimpos'un zirvesinden yeraltı dünyasına kadar mitolojinin en ikonik isimlerini arayın, filtreleyin ve hikayelerini keşfedin.
+                </p>
+            </div>
+
+            <!-- Arama ve Kategori Sekmeleri -->
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-4 mb-10 reveal">
+                <!-- Sekmeler -->
+                <div id="category-tabs" class="flex flex-wrap justify-center gap-2">
+                    <button data-cat="Tümü" class="cat-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-gold text-obsidian font-serif">Tümü</button>
+                    <button data-cat="12 Olimposlu" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all glass-panel text-gray-300 hover:text-gold-light">12 Olimposlu</button>
+                    <button data-cat="İlkel & Titanlar" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all glass-panel text-gray-300 hover:text-gold-light">İlkel & Titanlar</button>
+                    <button data-cat="Kahramanlar" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all glass-panel text-gray-300 hover:text-gold-light">Kahramanlar</button>
+                    <button data-cat="Yaratıklar" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all glass-panel text-gray-300 hover:text-gold-light">Yaratıklar</button>
+                </div>
+
+                <!-- Canlı Arama Kutusu -->
+                <div class="relative w-full lg:w-72">
+                    <input type="text" id="search-input" placeholder="İsim, unvan veya sembol ara..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-full glass-panel text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-gold">
+                    <svg class="w-4 h-4 text-gold/70 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Karakter Kartları Izgarası -->
+            <div id="characters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- JS ile dinamik olarak doldurulacak -->
+            </div>
+
+            <!-- Sonuç Bulunamadı Mesajı -->
+            <div id="no-results" class="hidden text-center py-16 glass-panel rounded-2xl">
+                <p class="font-serif text-gold-light text-lg">Aradığınız kriterlere uygun bir mitolojik figür bulunamadı.</p>
+                <p class="text-gray-400 text-sm mt-1">Farklı bir arama terimi veya kategori deneyin.</p>
+            </div>
+        </section>
+
+        <!-- 4. İNTERAKTİF AİLE AĞACI (SOY BAĞLARI) -->
+        <section id="aile-agaci" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-12 reveal">
+                <span class="text-gold text-xs font-serif tracking-[0.3em] uppercase">İlahi Soy Bağları</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-gold-gradient mt-2 mb-4">İnteraktif Aile Ağacı</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-sm sm:text-base">
+                    Herhangi bir karaktere tıklayarak ebeveynlerini, eş/kardeşlerini ve çocuklarını şema üzerinde aydınlatın.
+                </p>
+                <!-- Renk Göstergesi (Legend) -->
+                <div class="flex flex-wrap items-center justify-center gap-4 mt-6 text-xs text-gray-300">
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-gold"></span> Seçili Karakter</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-blue-400"></span> Ebeveynler</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-pink-400"></span> Eş / Kardeş</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-400"></span> Çocuklar</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Ağaç Şeması Alanı -->
+                <div class="lg:col-span-8 glass-panel rounded-2xl p-6 overflow-x-auto">
+                    <div class="min-w-[600px] space-y-8 relative">
+                        <!-- Kuşak 1: Khaos -->
+                        <div>
+                            <div class="text-[11px] font-serif text-gold/70 uppercase tracking-widest mb-2 text-center">I. Kuşak — İlkel Boşluk</div>
+                            <div class="flex justify-center gap-4" id="gen-1"></div>
+                        </div>
+                        <!-- Bağlantı Çizgisi -->
+                        <div class="w-px h-5 bg-gold/30 mx-auto -my-5"></div>
+                        <!-- Kuşak 2: Gaia, Uranüs, Tartaros -->
+                        <div>
+                            <div class="text-[11px] font-serif text-gold/70 uppercase tracking-widest mb-2 text-center">II. Kuşak — Yeryüzü & Gökyüzü</div>
+                            <div class="flex justify-center gap-4 flex-wrap" id="gen-2"></div>
+                        </div>
+                        <div class="w-px h-5 bg-gold/30 mx-auto -my-5"></div>
+                        <!-- Kuşak 3: Titanlar -->
+                        <div>
+                            <div class="text-[11px] font-serif text-gold/70 uppercase tracking-widest mb-2 text-center">III. Kuşak — Titanlar</div>
+                            <div class="flex justify-center gap-4 flex-wrap" id="gen-3"></div>
+                        </div>
+                        <div class="w-px h-5 bg-gold/30 mx-auto -my-5"></div>
+                        <!-- Kuşak 4: Büyük Olimpos Kardeşler -->
+                        <div>
+                            <div class="text-[11px] font-serif text-gold/70 uppercase tracking-widest mb-2 text-center">IV. Kuşak — Olimpos Kardeşler</div>
+                            <div class="flex justify-center gap-3 flex-wrap" id="gen-4"></div>
+                        </div>
+                        <div class="w-px h-5 bg-gold/30 mx-auto -my-5"></div>
+                        <!-- Kuşak 5: Zeus'un Çocukları & Kahramanlar -->
+                        <div>
+                            <div class="text-[11px] font-serif text-gold/70 uppercase tracking-widest mb-2 text-center">V. Kuşak — Yeni Olimposlular & Kahramanlar</div>
+                            <div class="flex justify-center gap-3 flex-wrap" id="gen-5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seçili Karakter Bilgi Paneli -->
+                <div class="lg:col-span-4 glass-panel rounded-2xl p-6 sticky top-24 border-gold/30">
+                    <div id="tree-info-panel">
+                        <div class="text-center py-8 text-gray-400">
+                            <div class="text-4xl text-gold/50 mb-3">⚶</div>
+                            <h3 class="font-serif text-gold-light text-lg mb-2">Soy Bağlarını Keşfedin</h3>
+                            <p class="text-sm">Soldaki soy ağacından herhangi bir tanrı, titan veya kahramanın üzerine tıklayarak aile ilişkilerini görüntüleyin.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-gold/20 bg-obsidian/90 py-10 px-4 text-center">
+        <div class="max-w-4xl mx-auto space-y-3">
+            <div class="font-serif text-xl tracking-[0.25em] text-gold-light">MİTHOS</div>
+            <p class="text-gray-400 text-xs sm:text-sm">
+                Yunan Mitolojisinin ölümsüz hikayeleri, titanları ve kahramanları için hazırlanmış interaktif dijital arşiv.
+            </p>
+            <p class="text-gray-600 text-xs pt-2">© 2026 MİTHOS Dijital Mitoloji Projesi</p>
+        </div>
+    </footer>
+
+    <!-- KARAKTER DETAY MODALI -->
+    <div id="character-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="modal-box glass-panel border-gold/50 rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto relative shadow-2xl">
+            <button id="close-modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 hover:bg-gold/20 text-gray-300 hover:text-gold-light flex items-center justify-center transition-colors">
+                ✕
+            </button>
+            <div id="modal-content" class="p-6 sm:p-8">
+                <!-- JS ile doldurulacak -->
+            </div>
+        </div>
     </div>
 
-    <main class="grid" id="cardGrid"></main>
-  </div>
+    <!-- JAVASCRIPT: VERİLER, ANİMASYONLAR VE İNTERAKTİVİTE -->
+    <script>
+        /* =========================================================
+           1. ARKA PLAN ALTIN TOZU / YILDIZ PARÇACIKLARI ANİMASYONU
+           ========================================================= */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
 
-  <div class="modal-bg" id="modalBg">
-    <div class="modal">
-      <button class="close-btn" id="closeModal">&times;</button>
-      <span class="badge" id="modalCat"></span>
-      <h2 id="modalTitle"></h2>
-      <div class="unvan" id="modalUnvan"></div>
-      <p id="modalDesc"></p>
-      <div class="meta" id="modalSembol"></div>
-    </div>
-  </div>
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
 
-  <script>
-    // ===== YENİ KARAKTER EKLEMEK İÇİN SADECE BU LİSTEYE YENİ SATIR EKLE =====
-    const karakterler = [
-      { isim: "Zeus", kategori: "Olimposlu", unvan: "Tanrıların Kralı", aciklama: "Gökyüzü, şimşek ve adaletin tanrısıdır. Kronos'u devirerek Olimpos'un hükümdarı olmuştur.", sembol: "Şimşek, Kartal, Meşe" },
-      { isim: "Hera", kategori: "Olimposlu", unvan: "Tanrıların Kraliçesi", aciklama: "Evlilik, aile ve kadınların koruyucusudur. Zeus'un eşi ve Olimpos'un en güçlü tanrıçalarından biridir.", sembol: "Tavus Kuşu, Taç, Nar" },
-      { isim: "Poseidon", kategori: "Olimposlu", unvan: "Denizlerin Tanrısı", aciklama: "Okyanuslar, depremler ve atların efendisidir. Üç dişli yabasını yere vurarak fırtınalar yaratabilir.", sembol: "Üç Dişli Yaba, At, Yunus" },
-      { isim: "Hades", kategori: "Yeraltı", unvan: "Yeraltı Dünyasının Kralı", aciklama: "Ölüler diyarının hükümdarıdır. Kötü değil, soğuk ve adil bir yargıç olarak tasvir edilir.", sembol: "Görünmezlik Miğferi, Kerberos" },
-      { isim: "Athena", kategori: "Olimposlu", unvan: "Bilgelik ve Savaş Tanrıçası", aciklama: "Zeus'un başından zırhıyla doğmuştur. Stratejik savaşın, zanaatın ve aklın koruyucusudur.", sembol: "Baykuş, Zeytin Dalı, Mızrak" },
-      { isim: "Apollon", kategori: "Olimposlu", unvan: "Güneş, Müzik ve Kehanet Tanrısı", aciklama: "Işık, sanat, tıp ve şiirin tanrısıdır. Delfi Kahini onun adına konuşur.", sembol: "Lir, Defne Çelengi, Yay" },
-      { isim: "Artemis", kategori: "Olimposlu", unvan: "Av ve Ay Tanrıçası", aciklama: "Apollon'un ikiz kız kardeşidir. Vahşi doğanın, avcıların ve genç kızların koruyucusudur.", sembol: "Hilal, Geyik, Yay ve Ok" },
-      { isim: "Ares", kategori: "Olimposlu", unvan: "Savaşın Yıkıcı Tanrısı", aciklama: "Savaşın kanlı ve kaotik yönünü temsil eder. Cesur olduğu kadar öfkeli ve saldırgandır.", sembol: "Miğfer, Kalkan, Akbaba" },
-      { isim: "Afrodit", kategori: "Olimposlu", unvan: "Aşk ve Güzellik Tanrıçası", aciklama: "Deniz köpüklerinden doğmuştur. Tanrılar ve insanlar üzerinde karşı konulamaz bir etkiye sahiptir.", sembol: "Güvercin, Deniz Kabuğu, Gül" },
-      { isim: "Hermes", kategori: "Olimposlu", unvan: "Tanrıların Habercisi", aciklama: "Yolcuların, tüccarların ve hırsızların koruyucusudur. Kanatlı sandaletleriyle hızla hareket eder.", sembol: "Caduceus, Kanatlı Sandalet" },
-      { isim: "Kronos", kategori: "Titan", unvan: "Zamanın ve Titanların Lideri", aciklama: "Uranüs'ü tahtından indirmiş ancak kendi çocuklarının da aynı şeyi yapmasından korktuğu için onları yutmuştur.", sembol: "Orak, Kum Saati" },
-      { isim: "Medusa", kategori: "Canavar", unvan: "Gorgonların En Ünlüsü", aciklama: "Saçları zehirli yılanlardan oluşan, gözlerine bakanı anında taşa çeviren lanetli varlıktır.", sembol: "Yılanlar, Taşlaşma" }
-    ];
-    // =========================================================================
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.8 + 0.4;
+                this.speedY = Math.random() * 0.25 + 0.05;
+                this.speedX = (Math.random() - 0.5) * 0.15;
+                this.alpha = Math.random() * 0.6 + 0.15;
+                this.pulse = Math.random() * 0.02 + 0.005;
+            }
+            update() {
+                this.y -= this.speedY;
+                this.x += this.speedX;
+                this.alpha += Math.sin(Date.now() * this.pulse) * 0.005;
+                if (this.y < -10) {
+                    this.y = canvas.height + 10;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(243, 229, 171, ${Math.max(0.08, Math.min(0.85, this.alpha))})`;
+                ctx.fill();
+            }
+        }
 
-    let currentCat = "Tümü";
-    const grid = document.getElementById("cardGrid");
-    const filterContainer = document.getElementById("filterContainer");
+        for (let i = 0; i < 95; i++) {
+            particles.push(new Particle());
+        }
 
-    const cats = [...new Set(karakterler.map(k => k.kategori))];
-    cats.forEach(cat => {
-      const btn = document.createElement("button");
-      btn.className = "filter-btn";
-      btn.textContent = cat;
-      btn.onclick = () => {
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentCat = cat;
-        renderCards();
-      };
-      filterContainer.appendChild(btn);
-    });
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
 
-    filterContainer.querySelector('[data-cat="Tümü"]').onclick = (e) => {
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      e.target.classList.add("active");
-      currentCat = "Tümü";
-      renderCards();
-    };
 
-    function renderCards() {
-      const q = document.getElementById("searchInput").value.toLowerCase().trim();
-      grid.innerHTML = "";
-      karakterler
-        .filter(k => (currentCat === "Tümü" || k.kategori === currentCat) &&
-          (`${k.isim} ${k.unvan} ${k.aciklama} ${k.sembol}`).toLowerCase().includes(q))
-        .forEach(k => {
-          const card = document.createElement("div");
-          card.className = "card";
-          card.innerHTML = `
-            <span class="badge">${k.kategori}</span>
-            <h2>${k.isim}</h2>
-            <div class="unvan">${k.unvan}</div>
-            <div class="desc">${k.aciklama}</div>
-          `;
-          card.onclick = () => {
-            document.getElementById("modalCat").textContent = k.kategori;
-            document.getElementById("modalTitle").textContent = k.isim;
-            document.getElementById("modalUnvan").textContent = k.unvan;
-            document.getElementById("modalDesc").textContent = k.aciklama;
-            document.getElementById("modalSembol").textContent = `Semboller: ${k.sembol}`;
-            document.getElementById("modalBg").classList.add("open");
-          };
-          grid.appendChild(card);
+        /* =========================================================
+           2. ZAMAN ÇİZELGESİ VERİLERİ (YEDİ ÇAĞ)
+           ========================================================= */
+        const timelineData = [
+            {
+                era: "I. Çağ",
+                title: "Kaos ve İlkel Varlıklar",
+                figures: "Khaos, Gaia, Uranüs, Tartaros, Eros, Nyks",
+                summary: "Başlangıçta ne toprak, ne gök, ne de deniz vardı; yalnızca uçsuz bucaksız boşluk Khaos hüküm sürüyordu.",
+                detail: "Khaos'tan ilk olarak bereketli Toprak Ana Gaia, yeraltının en derin karanlığı Tartaros, çekim ve yaratılış gücü Eros, gece Nyks ve karanlık Erebos doğdu. Gaia ise kendi başına yıldızlı gökyüzü Uranüs'ü, dağları ve denizleri yarattı. Bu ilkel güçler evrenin fiziksel temellerini oluşturdu."
+            },
+            {
+                era: "II. Çağ",
+                title: "Titanlar Çağı",
+                figures: "Kronos, Rhea, Okeanos, Prometheus, Atlas",
+                summary: "Uranüs'ün devrilmesiyle en genç Titan Kronos evrenin hükümdarı oldu ve Altın Çağ başladı.",
+                detail: "Gaia, çocuklarını toprağın derinliklerine hapseden Uranüs'ü cezalandırmak için çelikten bir orak yaptı. En genç Titan Kronos bu görevi üstlendi ve babasının saltanatına son verdi. Kız kardeşi Rhea ile evlenen Kronos, kendi çocuklarından birinin kendisini tahttan indireceği kehanetinden korkarak doğan tüm çocuklarını yutmaya başladı."
+            },
+            {
+                era: "III. Çağ",
+                title: "Titanomakhia (Titanların Savaşı)",
+                figures: "Zeus, Poseidon, Hades, Hekatonkheirler, Kykloplar",
+                summary: "On yıl süren kozmik savaşta Olimposlu tanrılar Titanları alt ederek evrenin düzenini değiştirdi.",
+                detail: "Rhea, en küçük oğlu Zeus'u Girit'te saklayarak Kronos'a taş yutturdu. Büyüyen Zeus, babasına kusturucu bir iksir içirerek kardeşlerini kurtardı. Ardından Hekatonkheirleri ve şimşeği döven Kyklopları serbest bırakarak Titanlara savaş açtı. Savaşın sonunda yenilen Titanlar Tartaros'a hapsedildi; Atlas ise gök kubbeyi sırtlamakla cezalandırıldı."
+            },
+            {
+                era: "IV. Çağ",
+                title: "12 Olimposlu ve Evrenin Paylaşımı",
+                figures: "Zeus, Poseidon, Hades, Hera, Athena, Apollon",
+                summary: "Üç kardeş kura çekerek gökyüzünü, denizleri ve yeraltı dünyasını kendi aralarında paylaştı.",
+                detail: "Titanlar yenildikten sonra Zeus gökyüzünün ve tanrıların kralı, Poseidon denizlerin ve depremlerin efendisi, Hades ise ölüler diyarı ve yeraltı zenginliklerinin hükümdarı oldu. Olimpos Dağı'nın bulutlarla örtülü zirvesinde kurulan mecliste on iki büyük tanrı insanlığın ve doğanın dengesini yönetmeye başladı."
+            },
+            {
+                era: "V. Çağ",
+                title: "İlk İnsanlar ve Pandora'nın Kutusu",
+                figures: "Prometheus, Epimetheus, Pandora",
+                summary: "İnsanlığa ateşi armağan eden Prometheus'un cesareti ve dünyaya yayılan umut.",
+                detail: "Titan Prometheus, çamurdan ilk insanları şekillendirdi ve onları korumak için Olimpos'tan ateşi çalıp insanlara verdi. Öfkelenen Zeus, Prometheus'u Kafkas Dağı'na zincirletti ve insanlığa ilk kadın Pandora'yı bir çömlek (kutu) ile gönderdi. Pandora merakına yenilip kutuyu açtığında hastalık, acı ve keder dünyaya yayıldı; dipte ise yalnızca 'Umut' kaldı."
+            },
+            {
+                era: "VI. Çağ",
+                title: "Kahramanlar ve Yarı Tanrılar Çağı",
+                figures: "Herakles, Perseus, Theseus, Akhilleus",
+                summary: "Tanrıların ölümlülerle birleşmesinden doğan kahramanlar canavarlarla savaşıp düzeni korudu.",
+                detail: "Bu çağda dünya tehlikeli yaratıklarla doluydu. Perseus yılan saçlı Medusa'yı alt etti, Theseus Girit Labirenti'ndeki Minotauros'u yendi, Herakles ise imkansız görünen On İki Görevi tamamlayarak ölümsüzlüğe ulaştı. Kahramanların destansı maceraları Yunan kültürünün temel taşlarını oluşturdu."
+            },
+            {
+                era: "VII. Çağ",
+                title: "Truva Savaşı ve Destanlar",
+                figures: "Odysseus, Agamemnon, Hektor, Akhilleus, Paris",
+                summary: "Altın elma kehanetiyle başlayan on yıllık kuşatma, Kahramanlar Çağı'nın görkemli finali oldu.",
+                detail: "Nifak tanrıçası Eris'in bıraktığı 'En Güzeline' yazılı altın elma, Hera, Athena ve Afrodit arasında anlaşmazlık yarattı. Truva prensi Paris'in Afrodit'i seçip Helena'yı kaçırmasıyla büyük savaş başladı. Homeros'un İlyada ve Odysseia destanlarında ölümsüzleşen bu savaş, kurnaz Odysseus'un Truva Atı planıyla sona erdi."
+            }
+        ];
+
+        const timelineContainer = document.getElementById('timeline-container');
+        timelineData.forEach((item, index) => {
+            const isLeft = index % 2 === 0;
+            const el = document.createElement('div');
+            el.className = `timeline-item relative flex items-start sm:items-center ${isLeft ? 'sm:flex-row' : 'sm:flex-row-reverse'} reveal`;
+            el.innerHTML = `
+                <!-- Nokta / İkon -->
+                <div class="absolute left-5 sm:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-obsidian border-2 border-gold shadow-[0_0_12px_rgba(212,175,55,0.8)] z-10 mt-6 sm:mt-0"></div>
+                
+                <!-- Boşluk (Masaüstünde hizalama için) -->
+                <div class="hidden sm:block w-1/2"></div>
+
+                <!-- Kart -->
+                <div class="w-full sm:w-1/2 pl-12 sm:pl-0 ${isLeft ? 'sm:pr-10' : 'sm:pl-10'}">
+                    <div class="glass-panel rounded-2xl p-5 cursor-pointer group" onclick="toggleTimeline(this.parentElement.parentElement)">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-serif tracking-widest text-gold uppercase">${item.era}</span>
+                                <h3 class="font-serif text-lg sm:text-xl font-bold text-gold-light mt-1 group-hover:text-white transition-colors">${item.title}</h3>
+                            </div>
+                            <svg class="timeline-chevron w-5 h-5 text-gold/70 shrink-0 transition-transform duration-300 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                        <p class="text-xs text-gold/80 mt-2 font-medium">Öne Çıkanlar: ${item.figures}</p>
+                        <p class="text-sm text-gray-300 mt-2 leading-relaxed">${item.summary}</p>
+                        
+                        <!-- Genişletilebilir Detay -->
+                        <div class="timeline-content">
+                            <div class="pt-4 mt-4 border-t border-gold/20 text-sm text-gray-300 leading-relaxed">
+                                ${item.detail}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            timelineContainer.appendChild(el);
         });
-    }
 
-    document.getElementById("closeModal").onclick = () => document.getElementById("modalBg").classList.remove("open");
-    document.getElementById("modalBg").onclick = (e) => { if (e.target.id === "modalBg") document.getElementById("modalBg").classList.remove("open"); };
-    document.getElementById("searchInput").addEventListener("input", renderCards);
-    renderCards();
+        function toggleTimeline(itemEl) {
+            itemEl.classList.toggle('open');
+        }
 
-    // Altın tozu parçacık animasyonu
-    const canvas = document.getElementById("particles");
-    const ctx = canvas.getContext("2d");
-    let w, h, dots = [];
-    function resize() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-      dots = Array.from({ length: 45 }, () => ({
-        x: Math.random() * w, y: Math.random() * h,
-        r: Math.random() * 2 + 0.6,
-        vx: (Math.random() - 0.5) * 0.25, vy: -Math.random() * 0.35 - 0.1
-      }));
-    }
-    function animate() {
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "rgba(212, 175, 55, 0.45)";
-      dots.forEach(d => {
-        d.x += d.vx; d.y += d.vy;
-        if (d.y < 0) d.y = h;
-        if (d.x < 0) d.x = w;
-        if (d.x > w) d.x = 0;
-        ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
-      });
-      requestAnimationFrame(animate);
-    }
-    window.addEventListener("resize", resize);
-    resize();
-    animate();
-  </script>
+
+        /* =========================================================
+           3. KARAKTER ANSİKLOPEDİSİ VERİLERİ (20+ İKONİK FİGÜR)
+           ========================================================= */
+        const characters = [
+            // 12 Olimposlu
+            { id: "zeus", name: "Zeus", title: "Tanrıların ve Gökyüzünün Kralı", category: "12 Olimposlu", icon: "⚡", domain: "Gökyüzü, Şimşek, Adalet, Düzen", symbols: "Yıldırım, Kartal, Meşe Ağacı", parents: "Kronos ve Rhea", story: "Kardeşlerini babası Kronos'un midesinden kurtaran ve Titanomakhia savaşını yöneten Zeus, Olimpos'un en güçlü hükümdarıdır. Evrenin dengesini ve adaleti gözetir." },
+            { id: "hera", name: "Hera", title: "Tanrıların Kraliçesi", category: "12 Olimposlu", icon: "🦚", domain: "Evlilik, Aile, Kadınlar, Doğum", symbols: "Tavus Kuşu, Nar, Taç", parents: "Kronos ve Rhea", story: "Zeus'un hem kız kardeşi hem de eşi olan Hera, Olimpos'un görkemli kraliçesidir. Kutsal evlilik yeminlerinin ve aile düzeninin amansız koruyucusudur." },
+            { id: "poseidon", name: "Poseidon", title: "Denizlerin Efendisi", category: "12 Olimposlu", icon: "🔱", domain: "Denizler, Fırtınalar, Depremler, Atlar", symbols: "Üç Dişli Yabası (Trident), At, Yunus", parents: "Kronos ve Rhea", story: "Dünyanın tüm okyanuslarına ve denizlerine hükmeden Poseidon, öfkelendiğinde yabasıyla yere vurarak büyük depremler ve dev dalgalar yaratır." },
+            { id: "athena", name: "Athena", title: "Bilgelik ve Strateji Tanrıçası", category: "12 Olimposlu", icon: "🦉", domain: "Bilgelik, Stratejik Savaş, Zanaat", symbols: "Baykuş, Zeytin Ağacı, Kalkan (Aegis)", parents: "Zeus ve Metis", story: "Zeus'un başından zırhıyla doğan Athena, savaşın kaba kuvvetini değil zekasını ve stratejisini temsil eder. Atina şehrinin koruyucu tanrıçasıdır." },
+            { id: "apollon", name: "Apollon", title: "Işık ve Sanat Tanrısı", category: "12 Olimposlu", icon: "☀️", domain: "Güneş, Müzik, Şiir, Kehanet, Şifa", symbols: "Lir, Defne Çelengi, Yay", parents: "Zeus ve Leto", story: "Artemis'in ikiz kardeşi olan Apollon, altın liriyle Olimpos'ta müzik çalar ve Delfi Tapınağı aracılığıyla insanlara geleceğe dair kehanetler sunar." },
+            { id: "artemis", name: "Artemis", title: "Av ve Ay Tanrıçası", category: "12 Olimposlu", icon: "🏹", domain: "Avcılık, Vahşi Doğa, Ay, Koruma", symbols: "Gümüş Yay, Geyik, Hilal", parents: "Zeus ve Leto", story: "El değmemiş ormanların ve vahşi hayvanların koruyucusu olan Artemis, bağımsızlığına düşkün usta bir okçu ve doğanın bekçisidir." },
+            { id: "ares", name: "Ares", title: "Savaş Tanrısı", category: "12 Olimposlu", icon: "⚔️", domain: "Savaş, Cesaret, Şiddet, Kan Dökme", symbols: "Mızrak, Miğfer, Akbaba, Yaban Domuzu", parents: "Zeus ve Hera", story: "Athena'nın aksine savaşın kaotik, yıkıcı ve tutkulu yüzünü temsil eder. Savaş meydanlarındaki cesaret ve öfkenin simgesidir." },
+            { id: "afrodit", name: "Afrodit", title: "Aşk ve Güzellik Tanrıçası", category: "12 Olimposlu", icon: "🕊️", domain: "Aşk, Güzellik, Arzu, Çekim", symbols: "Güvercin, Gül, Deniz Kabuğu", parents: "Uranüs (deniz köpüğünden doğdu)", story: "Kıbrıs açıklarında deniz köpüklerinden doğan Afrodit, hem tanrıların hem de ölümlülerin kalplerini fetheden karşı konulmaz güzelliğin sembolüdür." },
+            { id: "hefestos", name: "Hefestos", title: "Ateş ve Demircilik Tanrısı", category: "12 Olimposlu", icon: "🔨", domain: "Ateş, Metal İşçiliği, Heykeltıraşlık", symbols: "Çekiç, Örs, Volkan", parents: "Zeus ve Hera", story: "Olimpos'un usta zanaatkarı olan Hefestos, yanardağların derinliklerindeki atölyesinde tanrılara yenilmez silahlar, zırhlar ve görkemli saraylar yapar." },
+            { id: "hermes", name: "Hermes", title: "Tanrıların Habercisi", category: "12 Olimposlu", icon: "🪽", domain: "Yolculuk, Ticaret, İletişim, Hız", symbols: "Kanatlı Sandaletler, Kaduseus Asası", parents: "Zeus ve Maia", story: "Rüzgar kadar hızlı uçan Hermes, tanrıların mesajlarını taşır, tüccarları ve gezginleri korur ve ruhlara yeraltı dünyasına giderken rehberlik eder." },
+            { id: "demeter", name: "Demeter", title: "Tarım ve Bereket Tanrıçası", category: "12 Olimposlu", icon: "🌾", domain: "Hasat, Tarım, Mevsimler, Doğa", symbols: "Buğday Başağı, Orak, Bereket Boynuzu", parents: "Kronos ve Rhea", story: "Kızı Persephone yeraltına götürüldüğünde tuttuğu yas dünyaya kışı getirmiş, kızına kavuşmasıyla bahar ve bereket yeniden doğmuştur." },
+            { id: "dionysos", name: "Dionysos", title: "Şarap ve Tiyatro Tanrısı", category: "12 Olimposlu", icon: "🍇", domain: "Şarap, Bağbozumu, Tiyatro, Coşku", symbols: "Asma Dalı, Şarap Kadehi, Panter", parents: "Zeus ve Semele", story: "İnsanlara bağcılığı ve şarap yapımını öğreten Dionysos, antik Yunan tiyatrosunun ve özgürlük dolu şenliklerin ilham kaynağıdır." },
+            
+            // Diğer Önemli Tanrılar, İlkel & Titanlar
+            { id: "hades", name: "Hades", title: "Yeraltı Dünyasının Efendisi", category: "İlkel & Titanlar", icon: "💀", domain: "Ölüler Diyarı, Yeraltı Zenginlikleri", symbols: "Görünmezlik Miğferi, Kerberos, Çatal Asa", parents: "Kronos ve Rhea", story: "Ölüm sonrası diyarın adil ama acımasız yöneticisi Hades, kötü niyetli değil, düzeni ve ruhların dengesini koruyan bir hükümdardır." },
+            { id: "kronos", name: "Kronos", title: "Zaman ve Titanların Kralı", category: "İlkel & Titanlar", icon: "⏳", domain: "Hasat, Zaman, Yıkıcı Kudret", symbols: "Çelik Orak, Kum Saati", parents: "Gaia ve Uranüs", story: "Babası Uranüs'ü devirerek Titanlar Çağını başlatmış, ancak kendi iktidarını korumak adına çocuklarını yuttuğu için Zeus tarafından tahttan indirilmiştir." },
+            { id: "gaia", name: "Gaia", title: "Toprak Ana", category: "İlkel & Titanlar", icon: "🌍", domain: "Yeryüzü, Doğa, Yaşamın Kaynağı", symbols: "Toprak, Bitkiler, Dağlar", parents: "Khaos", story: "Khaos'tan sonra var olan ilk tanrıça Gaia, tüm canlıların, tanrıların ve Titanların anası olarak evrenin temelini oluşturur." },
+            { id: "prometheus", name: "Prometheus", title: "Öngörülü Titan", category: "İlkel & Titanlar", icon: "🔥", domain: "Öngörü, Zeka, İnsanlığın Koruyucusu", symbols: "Ateş Meşalesi", parents: "İapetos ve Klymene", story: "İnsanlığı sevdiği için Olimpos'tan ateşi çalıp ölümlülere hediye eden ve bu yüzden ağır cezalara katlanan fedakar Titandır." },
+
+            // Kahramanlar
+            { id: "herakles", name: "Herakles", title: "Olimpos'un En Büyük Kahramanı", category: "Kahramanlar", icon: "🦁", domain: "Olağanüstü Güç, Cesaret", symbols: "Nemea Aslanı Postu, Zeytin Ağacı Sopası", parents: "Zeus ve Alkmene", story: "İnsanüstü gücüyle tanınan Herakles, Nemea Aslanı'nı ve Hydra'yı alt etmek de dahil olmak üzere imkansız görünen On İki Görevi başarıyla tamamlamıştır." },
+            { id: "perseus", name: "Perseus", title: "Medusa'nın Avcısı", category: "Kahramanlar", icon: "🛡️", domain: "Cesaret, Kurnazlık, Kahramanlık", symbols: "Ayna Kalkan, Kanatlı Sandalet, Harpe", parents: "Zeus ve Danae", story: "Tanrılardan aldığı büyülü eşyalarla göz göze geleni taşa çeviren Gorgon Medusa'nın başını keserek büyük bir destana imza atmıştır." },
+
+            // Yaratıklar
+            { id: "medusa", name: "Medusa", title: "Yılan Saçlı Gorgon", category: "Yaratıklar", icon: "🐍", domain: "Taşa Çeviren Bakış", symbols: "Yılan Saçlar, Keskin Bakış", parents: "Phorkys ve Keto", story: "Bir zamanlar eşsiz güzelliğe sahip bir rahibe olan Medusa, lanetlenerek saçları zehirli yılanlara ve bakışları taşa çeviren korkunç bir varlığa dönüştürülmüştür." },
+            { id: "minotauros", name: "Minotauros", title: "Labirent'in Canavarı", category: "Yaratıklar", icon: "🐂", domain: "Vahşi Güç, Girit Labirenti", symbols: "Boğa Başı, Labirent", parents: "Pasiphae ve Girit Boğası", story: "Yarı insan yarı boğa olan Minotauros, Girit'te Daidalos'un inşa ettiği çıkışı olmayan devasa labirentte hapsedilmiş ve Theseus tarafından alt edilmiştir." }
+        ];
+
+        const charactersGrid = document.getElementById('characters-grid');
+        const searchInput = document.getElementById('search-input');
+        const categoryBtns = document.querySelectorAll('.cat-btn');
+        const noResults = document.getElementById('no-results');
+        let currentCategory = 'Tümü';
+
+        function renderCharacters() {
+            const query = searchInput.value.toLowerCase().trim();
+            charactersGrid.innerHTML = '';
+
+            const filtered = characters.filter(c => {
+                const matchesCat = currentCategory === 'Tümü' || c.category === currentCategory;
+                const matchesQuery = c.name.toLowerCase().includes(query) ||
+                                     c.title.toLowerCase().includes(query) ||
+                                     c.domain.toLowerCase().includes(query) ||
+                                     c.symbols.toLowerCase().includes(query);
+                return matchesCat && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                noResults.classList.remove('hidden');
+            } else {
+                noResults.classList.add('hidden');
+                filtered.forEach(c => {
+                    const card = document.createElement('div');
+                    card.className = 'glass-panel rounded-2xl p-6 cursor-pointer group hover:-translate-y-1.5 flex flex-col justify-between';
+                    card.onclick = () => openModal(c);
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                    ${c.icon}
+                                </div>
+                                <span class="text-[10px] font-serif uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/5 border border-gold/20 text-gold-light">
+                                    ${c.category}
+                                </span>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-gold-light group-hover:text-white transition-colors">${c.name}</h3>
+                            <p class="text-xs text-gold/80 font-medium mt-0.5">${c.title}</p>
+                            <p class="text-sm text-gray-400 mt-3 line-clamp-2 leading-relaxed">${c.story}</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-gold/15 flex items-center justify-between text-xs text-gold/80 group-hover:text-gold-light">
+                            <span>Detayları Gör</span>
+                            <span class="group-hover:translate-x-1 transition-transform">→</span>
+                        </div>
+                    `;
+                    charactersGrid.appendChild(card);
+                });
+            }
+        }
+
+        // Kategori butonları tıklama
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryBtns.forEach(b => {
+                    b.classList.remove('bg-gold', 'text-obsidian', 'font-serif');
+                    b.classList.add('glass-panel', 'text-gray-300');
+                });
+                btn.classList.add('bg-gold', 'text-obsidian', 'font-serif');
+                btn.classList.remove('glass-panel', 'text-gray-300');
+                currentCategory = btn.dataset.cat;
+                renderCharacters();
+            });
+        });
+
+        searchInput.addEventListener('input', renderCharacters);
+        renderCharacters();
+
+        // Modal Kontrolleri
+        const modal = document.getElementById('character-modal');
+        const modalContent = document.getElementById('modal-content');
+        const closeModalBtn = document.getElementById('close-modal');
+
+        function openModal(char) {
+            modalContent.innerHTML = `
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-16 h-16 rounded-2xl bg-gold/15 border border-gold/40 flex items-center justify-center text-4xl shrink-0">
+                        ${char.icon}
+                    </div>
+                    <div>
+                        <span class="text-xs font-serif uppercase tracking-widest text-gold">${char.category}</span>
+                        <h3 class="font-serif text-3xl font-bold text-gold-light">${char.name}</h3>
+                        <p class="text-sm text-gray-300">${char.title}</p>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                    <div class="bg-white/5 border border-gold/15 rounded-xl p-3.5">
+                        <div class="text-[11px] font-serif text-gold/80 uppercase tracking-wider">Sorumluluk Alanı</div>
+                        <div class="text-sm text-gray-200 mt-1">${char.domain}</div>
+                    </div>
+                    <div class="bg-white/5 border border-gold/15 rounded-xl p-3.5">
+                        <div class="text-[11px] font-serif text-gold/80 uppercase tracking-wider">Sembolleri</div>
+                        <div class="text-sm text-gray-200 mt-1">${char.symbols}</div>
+                    </div>
+                    <div class="sm:col-span-2 bg-white/5 border border-gold/15 rounded-xl p-3.5">
+                        <div class="text-[11px] font-serif text-gold/80 uppercase tracking-wider">Ebeveynler / Köken</div>
+                        <div class="text-sm text-gray-200 mt-1">${char.parents}</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-gold-light text-sm uppercase tracking-wider mb-2">Hikayesi</h4>
+                    <p class="text-gray-300 text-sm sm:text-base leading-relaxed">${char.story}</p>
+                </div>
+            `;
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+
+        /* =========================================================
+           4. İNTERAKTİF AİLE AĞACI (SOY BAĞLARI)
+           ========================================================= */
+        const familyNodes = [
+            // Gen 1
+            { id: 'khaos', name: 'Khaos', gen: 1, role: 'İlkel Boşluk', desc: 'Tüm varoluşun, evrenin ve ilk tanrıların doğduğu sonsuz boşluk.', parents: [], spouses: [], children: ['gaia', 'tartaros'] },
+            // Gen 2
+            { id: 'gaia', name: 'Gaia', gen: 2, role: 'Toprak Ana', desc: 'Khaos’tan doğan yeryüzü tanrıçası. Uranüs ile birlikte Titanların annesidir.', parents: ['khaos'], spouses: ['uranus'], children: ['kronos', 'rhea', 'okeanos'] },
+            { id: 'uranus', name: 'Uranüs', gen: 2, role: 'Gökyüzü', desc: 'Gaia’nın yarattığı yıldızlı gökyüzü; Titanların ve Kyklopların babası.', parents: ['gaia'], spouses: ['gaia'], children: ['kronos', 'rhea', 'okeanos'] },
+            { id: 'tartaros', name: 'Tartaros', gen: 2, role: 'Derin Boşluk', desc: 'Yeraltının en karanlık uçurumu. Yenilen Titanların hapsedildiği yer.', parents: ['khaos'], spouses: [], children: [] },
+            // Gen 3
+            { id: 'kronos', name: 'Kronos', gen: 3, role: 'Titan Kralı', desc: 'Uranüs’ü devirerek Titanlar Çağını başlatan en genç Titan.', parents: ['gaia', 'uranus'], spouses: ['rhea'], children: ['zeus', 'hera', 'poseidon', 'hades', 'demeter'] },
+            { id: 'rhea', name: 'Rhea', gen: 3, role: 'Titan Kraliçesi', desc: 'Zeus’u babasından gizleyerek Olimposluların yükselişini sağlayan anne.', parents: ['gaia', 'uranus'], spouses: ['kronos'], children: ['zeus', 'hera', 'poseidon', 'hades', 'demeter'] },
+            { id: 'okeanos', name: 'Okeanos', gen: 3, role: 'Dünya Nehri', desc: 'Dünyayı çepeçevre saran büyük nehrin ve suların koruyucu Titanı.', parents: ['gaia', 'uranus'], spouses: [], children: [] },
+            // Gen 4
+            { id: 'zeus', name: 'Zeus', gen: 4, role: 'Tanrıların Kralı', desc: 'Gökyüzünün ve şimşeğin efendisi, Olimpos meclisinin yüce hükümdarı.', parents: ['kronos', 'rhea'], spouses: ['hera'], children: ['athena', 'apollon', 'artemis', 'ares', 'hermes', 'herakles', 'perseus'] },
+            { id: 'hera', name: 'Hera', gen: 4, role: 'Tanrıların Kraliçesi', desc: 'Evliliğin ve ailenin koruyucusu, Zeus’un eşi ve kız kardeşi.', parents: ['kronos', 'rhea'], spouses: ['zeus'], children: ['ares'] },
+            { id: 'poseidon', name: 'Poseidon', gen: 4, role: 'Denizler Tanrısı', desc: 'Okyanusların, fırtınaların ve depremlerin üç dişli yabalı efendisi.', parents: ['kronos', 'rhea'], spouses: [], children: [] },
+            { id: 'hades', name: 'Hades', gen: 4, role: 'Yeraltı Kralı', desc: 'Ölüler diyarının ve yeraltındaki tüm zenginliklerin sessiz hükümdarı.', parents: ['kronos', 'rhea'], spouses: [], children: [] },
+            { id: 'demeter', name: 'Demeter', gen: 4, role: 'Bereket Tanrıçası', desc: 'Tarımın, hasadın ve mevsim döngülerinin anne tanrıçası.', parents: ['kronos', 'rhea'], spouses: [], children: [] },
+            // Gen 5
+            { id: 'athena', name: 'Athena', gen: 5, role: 'Bilgelik', desc: 'Zeus’un başından doğan strateji, bilgelik ve zanaat tanrıçası.', parents: ['zeus'], spouses: [], children: [] },
+            { id: 'apollon', name: 'Apollon', gen: 5, role: 'Güneş & Sanat', desc: 'Müziğin, kehanetin ve şifanın altın lirli tanrısı.', parents: ['zeus'], spouses: [], children: [] },
+            { id: 'artemis', name: 'Artemis', gen: 5, role: 'Av & Ay', desc: 'Apollon’un ikiz kardeşi, vahşi doğanın ve ay ışığının koruyucusu.', parents: ['zeus'], spouses: [], children: [] },
+            { id: 'ares', name: 'Ares', gen: 5, role: 'Savaş', desc: 'Zeus ve Hera’nın oğlu; savaşın tutkulu ve yıkıcı gücünün simgesi.', parents: ['zeus', 'hera'], spouses: [], children: [] },
+            { id: 'hermes', name: 'Hermes', gen: 5, role: 'Haberci', desc: 'Kanatlı sandaletleriyle tanrılar arasında haber taşıyan hız tanrısı.', parents: ['zeus'], spouses: [], children: [] },
+            { id: 'herakles', name: 'Herakles', gen: 5, role: 'Yarı Tanrı Kahraman', desc: 'On İki Görevi tamamlayan efsanevi güç ve cesaret sembolü.', parents: ['zeus'], spouses: [], children: [] },
+            { id: 'perseus', name: 'Perseus', gen: 5, role: 'Yarı Tanrı Kahraman', desc: 'Medusa’yı alt ederek ünlenen cesur Yunan kahramanı.', parents: ['zeus'], spouses: [], children: [] }
+        ];
+
+        function initFamilyTree() {
+            familyNodes.forEach(node => {
+                const container = document.getElementById(`gen-${node.gen}`);
+                if (!container) return;
+                const btn = document.createElement('button');
+                btn.id = `node-${node.id}`;
+                btn.className = 'tree-node px-3.5 py-2 rounded-xl border border-gold/30 bg-obsidian/80 text-center min-w-[92px]';
+                btn.innerHTML = `
+                    <div class="font-serif text-xs sm:text-sm font-bold text-gold-light">${node.name}</div>
+                    <div class="text-[10px] text-gray-400 mt-0.5">${node.role}</div>
+                `;
+                btn.onclick = () => selectTreeNode(node.id);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectTreeNode(id) {
+            const node = familyNodes.find(n => n.id === id);
+            if (!node) return;
+
+            // Tüm düğümlerin stillerini sıfırla ve ilişkiye göre boya
+            document.querySelectorAll('.tree-node').forEach(el => {
+                el.classList.remove('selected', 'parent-highlight', 'spouse-highlight', 'child-highlight', 'dimmed');
+                const elId = el.id.replace('node-', '');
+                if (elId === id) {
+                    el.classList.add('selected');
+                } else if (node.parents.includes(elId)) {
+                    el.classList.add('parent-highlight');
+                } else if (node.spouses.includes(elId)) {
+                    el.classList.add('spouse-highlight');
+                } else if (node.children.includes(elId)) {
+                    el.classList.add('child-highlight');
+                } else {
+                    el.classList.add('dimmed');
+                }
+            });
+
+            // İsimleri çözümle
+            const getNames = (ids) => ids.length
+                ? ids.map(i => familyNodes.find(n => n.id === i)?.name).filter(Boolean).join(', ')
+                : 'Belirtilmemiş / Yok';
+
+            const panel = document.getElementById('tree-info-panel');
+            panel.innerHTML = `
+                <div class="space-y-4">
+                    <div>
+                        <span class="text-[11px] font-serif tracking-widest text-gold uppercase">${node.gen}. Kuşak — ${node.role}</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-gold-light mt-1">${node.name}</h3>
+                    </div>
+                    <p class="text-sm text-gray-300 leading-relaxed">${node.desc}</p>
+                    
+                    <div class="space-y-2.5 pt-3 border-t border-gold/20 text-xs sm:text-sm">
+                        <div class="flex items-start gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-blue-400 mt-1.5 shrink-0"></span>
+                            <div><span class="text-blue-300 font-semibold">Ebeveynler:</span> <span class="text-gray-300">${getNames(node.parents)}</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-pink-400 mt-1.5 shrink-0"></span>
+                            <div><span class="text-pink-300 font-semibold">Eş / Birliktelik:</span> <span class="text-gray-300">${getNames(node.spouses)}</span></div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>
+                            <div><span class="text-emerald-300 font-semibold">Çocuklar:</span> <span class="text-gray-300">${getNames(node.children)}</span></div>
+                        </div>
+                    </div>
+
+                    <button onclick="resetTree()" class="w-full mt-4 py-2 rounded-xl border border-gold/30 text-xs font-serif text-gold-light hover:bg-gold/10 transition-colors">
+                        Vurguları Temizle
+                    </button>
+                </div>
+            `;
+        }
+
+        function resetTree() {
+            document.querySelectorAll('.tree-node').forEach(el => {
+                el.classList.remove('selected', 'parent-highlight', 'spouse-highlight', 'child-highlight', 'dimmed');
+            });
+        }
+
+        initFamilyTree();
+        // Başlangıçta Zeus'u vurgula
+        selectTreeNode('zeus');
+
+
+        /* =========================================================
+           5. SCROLL REVEAL ANİMASYONU (Intersection Observer)
+           ========================================================= */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    </script>
 </body>
 </html>
